@@ -52,6 +52,9 @@
     .mosaic + .mosaic { margin-top: 16px; }
     .tile { position: relative; display: block; overflow: hidden; border-radius: 16px; box-shadow: 0 10px 30px rgba(42,26,51,.12); cursor: zoom-in; }
     .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .tile video { width: 100%; height: 100%; object-fit: cover; display: block; background: #2a1a33; }
+    .tile-play { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 9px; border-radius: 999px; background: rgba(31,19,40,.72); color: #fff; font-size: 0.78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
+    .tile-play svg { width: 14px; height: 14px; }
     .tile:hover img, .tile:focus-visible img { transform: scale(1.04); }
     .tile:focus-visible { outline: 3px solid var(--clr-accent); outline-offset: 3px; }
     .tile .tile-caption {
@@ -79,7 +82,9 @@
     .lightbox { border: 0; padding: 0; max-width: none; max-height: none; width: 100%; height: 100%; background: rgba(20,16,22,.94); color: #fff; }
     .lightbox::backdrop { background: rgba(20,16,22,.94); }
     .lightbox-inner { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 72px 24px; box-sizing: border-box; }
-    .lightbox img { max-width: 100%; max-height: calc(100% - 64px); object-fit: contain; border-radius: 8px; }
+    .lightbox img, .lightbox video { max-width: 100%; max-height: calc(100% - 64px); object-fit: contain; border-radius: 8px; }
+    .lightbox video { width: min(1100px, 100%); background: #000; }
+    .lightbox [hidden] { display: none; }
     .lightbox-caption { margin-top: 14px; text-align: center; font-size: 0.95rem; color: rgba(255,255,255,.85); }
     .lightbox-count { display: block; font-size: 0.78rem; color: rgba(255,255,255,.55); margin-top: 4px; letter-spacing: .06em; }
     .lb-btn { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 999px; width: 48px; height: 48px; font-size: 1.6rem; line-height: 1; cursor: pointer; transition: background 0.2s ease; }
@@ -154,6 +159,7 @@
       <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Close photo viewer">&times;</button>
       <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photo">&#8249;</button>
       <img id="lb-img" alt="">
+      <video id="lb-video" controls playsinline preload="none" hidden></video>
       <div class="lightbox-caption"><span id="lb-caption"></span><span class="lightbox-count" id="lb-count"></span></div>
       <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next photo">&#8250;</button>
     </div>
@@ -237,6 +243,13 @@
     var viewer = [];
     function tile(p, cls) {
       var i = viewer.push(p) - 1;
+      if (p.video) {
+        // A short clip plays silently in the grid; clicking opens it with sound and controls.
+        return '<a class="tile ' + cls + '" href="' + esc(p.video) + '" data-lb="' + i + '" aria-label="Play video: ' + esc(p.alt || p.caption) + '">' +
+          '<video src="' + esc(p.video) + '" poster="' + esc(p.image) + '" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"' + (p.focus ? ' style="object-position:' + esc(p.focus) + '"' : '') + '></video>' +
+          '<span class="tile-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video</span>' +
+          (p.caption ? '<span class="tile-caption" aria-hidden="true">' + esc(p.caption) + '</span>' : '') + '</a>';
+      }
       return '<a class="tile ' + cls + '" href="' + esc(p.image) + '" data-lb="' + i + '">' +
         '<img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.caption) + '"' + (p.caption ? ' title="' + esc(p.caption) + '"' : '') + ' loading="lazy"' + (p.focus ? ' style="object-position:' + esc(p.focus) + '"' : '') + '>' +
         (p.caption ? '<span class="tile-caption" aria-hidden="true">' + esc(p.caption) + '</span>' : '') + '</a>';
@@ -300,13 +313,21 @@
 
     // Photo viewer: opens on click; the arrows move only through the photos in the same section
     // (e.g. open a Weddings photo and you only see wedding photos).
+    var lbVid = document.getElementById('lb-video');
     var dlg = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'),
         lbCap = document.getElementById('lb-caption'), lbCount = document.getElementById('lb-count'), current = 0, scope = [];
     function show(pos) {
       if (!scope.length) return;
       current = (pos + scope.length) % scope.length;
       var p = viewer[scope[current]];
-      lbImg.src = p.image; lbImg.alt = p.alt || p.caption || '';
+      if (p.video) {
+        lbImg.hidden = true; lbImg.removeAttribute('src');
+        lbVid.hidden = false; lbVid.poster = p.image; lbVid.src = p.video; lbVid.setAttribute('aria-label', p.alt || p.caption || 'Video');
+        var pr = lbVid.play(); if (pr && pr.catch) pr.catch(function() {});
+      } else {
+        lbVid.pause(); lbVid.hidden = true; lbVid.removeAttribute('src');
+        lbImg.hidden = false; lbImg.src = p.image; lbImg.alt = p.alt || p.caption || '';
+      }
       lbCap.textContent = p.caption || '';
       lbCount.textContent = (current + 1) + ' of ' + scope.length;
     }
@@ -318,7 +339,7 @@
       if (typeof dlg.showModal === 'function') { dlg.showModal(); document.body.style.overflow = 'hidden'; }
       else window.open(viewer[i].image, '_blank');
     }
-    dlg.addEventListener('close', function() { document.body.style.overflow = ''; });
+    dlg.addEventListener('close', function() { document.body.style.overflow = ''; lbVid.pause(); });
     document.getElementById('lb-close').addEventListener('click', function() { dlg.close(); });
     document.getElementById('lb-prev').addEventListener('click', function() { show(current - 1); });
     document.getElementById('lb-next').addEventListener('click', function() { show(current + 1); });
@@ -327,6 +348,14 @@
       if (e.key === 'ArrowLeft') show(current - 1);
       if (e.key === 'ArrowRight') show(current + 1);
     });
+    // Grid clips play (muted) only while on screen, and never for visitors who prefer reduced motion.
+    var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vidObserver = ('IntersectionObserver' in window && !reduceMotion) ? new IntersectionObserver(function(es) {
+      es.forEach(function(e) { if (e.isIntersecting) { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function() {}); } else e.target.pause(); });
+    }, { threshold: 0.35 }) : null;
+    function watchVideos(root) { if (vidObserver) [].forEach.call((root || document).querySelectorAll('.tile video'), function(v) { vidObserver.observe(v); }); }
+    new MutationObserver(function() { watchVideos(); }).observe(document.getElementById('gallery-chapters'), { childList: true, subtree: true });
+    watchVideos();
     document.getElementById('gallery-chapters').addEventListener('click', function(e) {
       var more = e.target.closest('[data-see-all]');
       if (more) {

@@ -155,6 +155,16 @@
       "ratio": 1.333
     },
     {
+      "image": "/images/auditorium-concert-purple-lights-poster.jpg",
+      "video": "/media/auditorium-concert-purple-lights.mp4",
+      "caption": "The Auditorium",
+      "alt": "A packed audience raises their hands during a live concert in the Auditorium, with musicians on stage under purple lights",
+      "section": "venue",
+      "group": "performances",
+      "space": "auditorium",
+      "ratio": 1.778
+    },
+    {
       "image": "/images/main-hall-12.jpg",
       "caption": "The Auditorium",
       "alt": "The Auditorium at Sane Living: a stage set up with a drum kit, guitars and keyboard for a concert",
@@ -214,6 +224,16 @@
       "alt": "EVO 3 Sculpture at Sane Living Center",
       "section": "outdoor",
       "ratio": 1.497
+    },
+    {
+      "image": "/images/auditorium-party-mariachi-poster.jpg",
+      "video": "/media/auditorium-party-mariachi.mp4",
+      "caption": "The Auditorium",
+      "alt": "A mariachi band in traditional charro suits plays violins, trumpets and guitars for guests at a racing-themed party in the Auditorium, under the stained-glass window",
+      "section": "venue",
+      "group": "celebrations",
+      "space": "auditorium",
+      "ratio": 1.778
     },
     {
       "image": "/images/auditorium-dance-party-lights.jpg",
