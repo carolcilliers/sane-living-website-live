@@ -97,7 +97,7 @@
       .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 10px; }
       .t-big, .mosaic.flip .t-big, .t-full { grid-column: 1 / -1; grid-row: span 2; }
       .t-wide { grid-column: span 1; }
-      .fit-row { flex-direction: column; gap: 10px; } .fit-row + .fit-row { margin-top: 10px; } .fit-row .tile.fit { flex-basis: auto; width: 100%; }
+      .fit-row { flex-direction: column; gap: 10px; max-width: none !important; } .fit-row + .fit-row { margin-top: 10px; } .fit-row .tile.fit { flex-basis: auto; width: 100%; }
       .chapter-cta { white-space: normal; }
       .tile .tile-caption { opacity: 1; font-size: 0.78rem; padding: 22px 10px 8px; }
       .lightbox-inner { padding: 64px 12px 24px; }
@@ -260,11 +260,21 @@
       var per = perRow || 3, sizes = [], left = list.length, at = 0, html = '';
       while (left > 0) { sizes.push(Math.min(per, left)); left -= per; }
       if (sizes.length > 1 && sizes[sizes.length - 1] === 1) { sizes.splice(-2, 2, 2, 2); }
-      sizes.forEach(function(n) {
-        html += '<div class="fit-row">' + list.slice(at, at + n).map(function(p) {
-          var r = +p.ratio > 0 ? +p.ratio : 1.333;
+      function ratioOf(p) { return +p.ratio > 0 ? +p.ratio : 1.333; }
+      function sumOf(items) { return items.reduce(function(t, p) { return t + ratioOf(p); }, 0); }
+      var prev = null;
+      sizes.forEach(function(n, k) {
+        var items = list.slice(at, at + n), style = '';
+        // A short last row keeps the height of the row above it (centered) instead of stretching its photos huge.
+        if (k === sizes.length - 1 && prev && n < per && sumOf(items) < prev.sum) {
+          style = ' style="max-width:calc((100% - ' + ((prev.n - 1) * 16) + 'px) * ' + (sumOf(items) / prev.sum).toFixed(4) + ' + ' + ((n - 1) * 16) + 'px);margin-left:auto;margin-right:auto"';
+        }
+        html += '<div class="fit-row"' + style + '>' + items.map(function(p) {
+          var r = ratioOf(p);
           return tile(p, 'fit').replace('<a class="tile fit"', '<a class="tile fit" style="flex-grow:' + r + ';aspect-ratio:' + r + '"');
         }).join('') + '</div>';
+        // compare with the widest full row so far (rows of tall photos are already tall)
+        if (!prev || sumOf(items) > prev.sum) prev = { n: n, sum: sumOf(items) };
         at += n;
       });
       return html;
