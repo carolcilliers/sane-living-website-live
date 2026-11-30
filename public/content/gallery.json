@@ -236,13 +236,13 @@
       "ratio": 1.778
     },
     {
-      "image": "/images/auditorium-dance-party-lights.jpg",
-      "caption": "The Auditorium",
-      "alt": "The Auditorium set for a dance party: an open wooden dance floor, a DJ booth on truss staging, tall speakers, moving lights and colorful projections around the stained-glass window",
+      "image": "/images/secret-garden-party.jpg",
+      "caption": "The Secret Garden",
+      "alt": "The Secret Garden set for an evening celebration: string lights and colorful bunting under the mulberry canopy, a white fence, a dessert table, cocktail tables, a vintage rug with chairs, and a DJ under a lit arch",
       "section": "venue",
+      "space": "garden",
       "group": "celebrations",
-      "space": "auditorium",
-      "ratio": 1.364
+      "ratio": 0.764
     },
     {
       "image": "/images/auditorium-memorial-service.jpg",
@@ -272,6 +272,15 @@
       "ratio": 1.333
     },
     {
+      "image": "/images/auditorium-dance-party-lights.jpg",
+      "caption": "The Auditorium",
+      "alt": "The Auditorium set for a dance party: an open wooden dance floor, a DJ booth on truss staging, tall speakers, moving lights and colorful projections around the stained-glass window",
+      "section": "venue",
+      "group": "celebrations",
+      "space": "auditorium",
+      "ratio": 1.364
+    },
+    {
       "image": "/images/auditorium-graduation-party.jpg",
       "caption": "The Auditorium",
       "alt": "The Auditorium set for a graduation party: gold and black sequined cocktail tables, a dessert table, framed graduate portraits, blue and gold balloons and drapes framing the stained-glass window",
@@ -281,13 +290,13 @@
       "ratio": 1.364
     },
     {
-      "image": "/images/secret-garden-party.jpg",
-      "caption": "The Secret Garden",
-      "alt": "The Secret Garden set for an evening celebration: string lights and colorful bunting under the mulberry canopy, a white fence, a dessert table, cocktail tables, a vintage rug with chairs, and a DJ under a lit arch",
+      "image": "/images/auditorium-disco-party-grazing-table.jpg",
+      "caption": "The Auditorium",
+      "alt": "Guests in sequined jackets at a disco-themed party in the Auditorium, standing behind a large grazing table of cheeses, breads and fruit, with purple lighting, silver balloons and a disco ball on the screen",
       "section": "venue",
-      "space": "garden",
       "group": "celebrations",
-      "ratio": 0.764
+      "space": "auditorium",
+      "ratio": 1.333
     },
     {
       "image": "/images/auditorium-variety-show-stage.jpg",
@@ -297,15 +306,6 @@
       "group": "celebrations",
       "space": "auditorium",
       "ratio": 0.75
-    },
-    {
-      "image": "/images/auditorium-disco-party-grazing-table.jpg",
-      "caption": "The Auditorium",
-      "alt": "Guests in sequined jackets at a disco-themed party in the Auditorium, standing behind a large grazing table of cheeses, breads and fruit, with purple lighting, silver balloons and a disco ball on the screen",
-      "section": "venue",
-      "group": "celebrations",
-      "space": "auditorium",
-      "ratio": 1.333
     },
     {
       "image": "/images/auditorium-community-dinner.jpg",
