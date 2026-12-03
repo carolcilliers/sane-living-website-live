@@ -31,12 +31,12 @@
   },
   "/gallery/": {
     "title": "Photos — Sane Living Center",
-    "description": "Photos of the Sane Living Center in downtown Ojai: the Auditorium, Conference Room, the Annex, the Secret Garden, weddings and events.",
+    "description": "Photos of the Sane Living Center in downtown Ojai: the Auditorium, Conference Room, the Annex, weddings and events.",
     "image": "https://saneliving.com/images/share-auditorium-rows.jpg"
   },
   "/": {
     "title": "Sane Living Center — Host Your Event in the Heart of Ojai",
-    "description": "A beautiful sacred space in the heart of Ojai: an auditorium, conference room, flex space and secret garden for meetings, workshops, weddings, screenings and parties, open 8am to 2am.",
+    "description": "A beautiful sacred space in the heart of Ojai: an auditorium, conference room and flex space for meetings, workshops, weddings, screenings and parties, open 8am to 2am.",
     "image": "https://saneliving.com/images/share-auditorium-rows.jpg"
   },
   "/inspiration/": {
@@ -86,12 +86,12 @@
   },
   "/rent/weddings/": {
     "title": "Weddings — Sane Living Center",
-    "description": "Host your wedding at the Sane Living Center in downtown Ojai: ceremonies beneath the stained glass, dinners in the Secret Garden and dancing in the Auditorium. Every wedding receives a custom quote.",
+    "description": "Host your wedding at the Sane Living Center in downtown Ojai: ceremonies beneath the stained glass, dinner and dancing in the Auditorium, and a private bridal room down the hall. Every wedding receives a custom quote.",
     "image": "https://saneliving.com/images/share-auditorium-rows.jpg"
   },
   "/rent/": {
     "title": "Rent the Space — Sane Living Center",
-    "description": "Four spaces in one downtown Ojai location: the Auditorium, Conference Room, the Annex and the Secret Garden. Meetings, workshops, celebrations and weddings.",
+    "description": "Three spaces in one downtown Ojai location: the Auditorium, Conference Room and the Annex. Meetings, workshops, celebrations and weddings.",
     "image": "https://saneliving.com/images/share-auditorium-rows.jpg"
   },
   "/sculpture/": {

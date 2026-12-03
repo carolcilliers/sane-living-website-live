@@ -34,7 +34,7 @@ Design: V4 "day into night" (see DESIGN.md).
 
 ## Image placements
 
-`/hero-video.mp4` (day half of hero), `/images/venue-patio-dusk.jpg` (night half), `/images/main-hall-08.jpg`, `/images/main-hall-02.jpg`, `/images/main-hall-05.jpg`, `/images/main-hall-12.jpg`, `/IMG_0207.jpg`, `/images/venue-purple-doors.jpg`
+`/hero-video.mp4` (day half of hero), `/images/venue-patio-dusk.jpg` (night half), `/images/main-hall-08.jpg`, `/images/main-hall-02.jpg`, `/images/main-hall-05.jpg`, `/images/main-hall-12.jpg`, `/images/wedding-reception-auditorium.jpg`, `/images/main-hall-09.jpg` (newsletter pop-up), `/images/venue-purple-doors.jpg`
 
 ## Editing rules
 

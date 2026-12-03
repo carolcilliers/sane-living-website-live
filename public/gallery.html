@@ -28,7 +28,7 @@
     }
     .gallery-jump a:hover, .gallery-jump a:focus-visible { background: var(--clr-accent); color: #fff; }
 
-    /* Browse by space: /gallery/?space=auditorium | conference | annex | garden */
+    /* Browse by space: /gallery/?space=auditorium | conference | annex */
     .space-browse { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 22px; margin-top: var(--space-lg); font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
     .space-browse .space-browse-label { color: var(--clr-text-muted); }
     .space-browse a { color: var(--clr-plum); border-bottom: 1px solid var(--clr-border); padding-bottom: 4px; }
@@ -183,11 +183,11 @@
       { id: 'receptions', section: 'venue', group: 'receptions', flip: true, eyebrow: 'Auditorium', title: 'Receptions & Screenings',
         text: 'Film nights on the big screen with full projection and sound, or round tables, cocktail tables and a long buffet for dinners, slideshows and toasts.',
         cta: 'Plan a reception or screening', href: '/rent/pricing/' },
-      { id: 'celebrations', section: 'any', group: 'celebrations', layout: 'rows', perRow: 4, eyebrow: 'Auditorium · Secret Garden', title: 'Parties & Fundraisers',
-        text: 'Fundraisers and galas, birthday and anniversary parties, showers, graduations and reunions, with room to dance in the Auditorium or gather under the lights in the Secret Garden.',
+      { id: 'celebrations', section: 'any', group: 'celebrations', layout: 'rows', perRow: 4, eyebrow: 'Auditorium', title: 'Parties & Fundraisers',
+        text: 'Fundraisers and galas, birthday and anniversary parties, showers, graduations and reunions, with room to dance and celebrate in the Auditorium.',
         cta: 'Plan a party or fundraiser', href: '/rent/pricing/' },
-      { id: 'celebrations-of-life', section: 'any', group: 'life', eyebrow: 'Auditorium · Secret Garden', title: 'Celebrations of Life',
-        text: 'Honor a loved one in a calm, beautiful space: a memorial service beneath the stained glass, with sound and projection for tributes and slideshows, then a reception to share stories over food in the Auditorium or the Secret Garden.',
+      { id: 'celebrations-of-life', section: 'any', group: 'life', eyebrow: 'Auditorium · Annex', title: 'Celebrations of Life',
+        text: 'Honor a loved one in a calm, beautiful space: a memorial service beneath the stained glass, with sound and projection for tributes and slideshows, then a reception to share stories over food, with the Annex as a quiet room for family.',
         cta: 'Plan a celebration of life', href: '/rent/pricing/' },
       { id: 'performances', section: 'venue', group: 'performances', eyebrow: 'Auditorium', title: 'Concerts & Performances',
         text: 'Modular stage risers, house speakers and theater lighting make room for anything from a full band to an intimate acoustic set.',
@@ -198,8 +198,8 @@
       { id: 'weddings', section: 'weddings', eyebrow: 'Weddings', title: 'Weddings',
         text: 'Ceremonies, receptions and celebrations in the heart of Ojai.',
         cta: 'Explore weddings', href: '/rent/weddings/' },
-      { id: 'outdoor', section: 'outdoor', eyebrow: 'Outdoors', title: 'Outdoor Spaces', noJump: true,
-        text: 'The stone patio by the entrance with the EVO 3 Sculpture, and the Secret Garden with its olive trees and string lights.',
+      { id: 'outdoor', section: 'outdoor', eyebrow: 'Outdoors', title: 'The Entrance Patio', noJump: true,
+        text: 'The stone patio by the entrance, home to the EVO 3 Sculpture.',
         cta: 'Ask about outdoor space', href: '/contact/' }
     ];
     var KNOWN_GROUPS = CHAPTERS.map(function(c) { return c.group; }).filter(Boolean);
@@ -212,9 +212,7 @@
       { id: 'conference', title: 'Conference Room', lede: 'Meetings · Presentations · Breakouts',
         text: 'A quiet, separate room with a large 9 × 5½ ft wooden table, a 56″ wall-mounted monitor, a whiteboard and natural light.' },
       { id: 'annex', title: 'The Annex', lede: 'Flex space · Classes · Bridal room',
-        text: 'A bright, flexible room with white walls, part wood floor and part carpet, adjacent to the Secret Garden.', bigRight: true },
-      { id: 'garden', title: 'The Secret Garden', lede: 'Outdoors · Ceremonies · Dinners',
-        text: 'A hidden garden bordered by a white fence, with olive trees, a mulberry canopy and string lights overhead, just steps from the Auditorium. Outdoor sound wraps up by 10pm.' }
+        text: 'A bright, flexible room with white walls, part wood floor and part carpet, just down the hall from the Auditorium.', bigRight: true }
     ];
     var spaceParam = new URLSearchParams(location.search).get('space');
     var activeSpace = SPACES.filter(function(s) { return s.id === spaceParam; })[0] || null;
@@ -396,7 +394,7 @@
       document.title = 'Browse by Space — Photos — Sane Living Center';
       document.querySelector('.gallery-intro').classList.add('is-space');
       document.getElementById('gallery-title').textContent = 'Browse by Space';
-      document.getElementById('gallery-lede').textContent = 'Four spaces at 316 E Matilija St., Ojai.';
+      document.getElementById('gallery-lede').textContent = 'Three spaces at 316 E Matilija St., Ojai.';
       document.getElementById('gallery-text').hidden = false;
       document.getElementById('gallery-text').textContent = 'Every photo of each space, whatever the occasion. Jump to a space below, then picture your own event there.';
       var html = SPACES.map(function(s, i) {

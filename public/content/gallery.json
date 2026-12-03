@@ -236,15 +236,6 @@
       "ratio": 1.778
     },
     {
-      "image": "/images/secret-garden-party.jpg",
-      "caption": "The Secret Garden",
-      "alt": "The Secret Garden set for an evening celebration: string lights and colorful bunting under the mulberry canopy, a white fence, a dessert table, cocktail tables, a vintage rug with chairs, and a DJ under a lit arch",
-      "section": "venue",
-      "space": "garden",
-      "group": "celebrations",
-      "ratio": 0.764
-    },
-    {
       "image": "/images/auditorium-memorial-service.jpg",
       "caption": "The Auditorium",
       "alt": "The Auditorium set for a memorial service: rows of black chairs facing the stage, a casket draped with flowers, white floral wreaths and arrangements on stands, a framed portrait on an easel and a lectern beneath the stained-glass window",
@@ -326,20 +317,13 @@
       "ratio": 1.333
     },
     {
-      "image": "/images/secret-garden-cocktail-hour.jpg",
-      "caption": "The Secret Garden",
-      "alt": "The Secret Garden set for an evening gathering: string lights over gravel, floor cushions and a low table on a rug, candle lanterns, and a long wooden table with appetizers and drinks under the olive and mulberry trees, bordered by a white fence",
-      "section": "outdoor",
-      "space": "garden",
-      "ratio": 0.74
-    },
-    {
-      "image": "/images/secret-garden-lounge.jpg",
-      "caption": "The Secret Garden",
-      "alt": "The Secret Garden set as a relaxed lounge: colorful paper lanterns and string lights in the mulberry tree, bunting, rugs with leather poufs and low tables, a white fence and a chalkboard sign reading Welcome to the secret garden",
-      "section": "outdoor",
-      "space": "garden",
-      "ratio": 0.759
+      "image": "/images/auditorium-dance-floor-stage.jpg",
+      "caption": "The Auditorium",
+      "alt": "The Auditorium cleared for a party, with a wood dance floor, a stage under colored lights and pendant lamps overhead",
+      "section": "venue",
+      "space": "auditorium",
+      "group": "celebrations",
+      "ratio": 1.377
     },
     {
       "image": "/images/wedding-ceremony-auditorium.jpg",
@@ -411,21 +395,6 @@
       "space": "annex",
       "focus": "center 72%",
       "ratio": 0.774
-    },
-    {
-      "image": "/IMG_0207.jpg",
-      "caption": "The Secret Garden",
-      "alt": "Evening wedding reception outdoors, with green-draped round tables, lanterns and fairy lights in a tree, and a bar",
-      "section": "weddings",
-      "space": "garden",
-      "ratio": 0.769
-    },
-    {
-      "image": "/IMG_0208.jpg",
-      "caption": "The Secret Garden",
-      "alt": "Outdoor wedding reception in the sun, with long wooden tables, greenery runners and string lights",
-      "section": "weddings",
-      "ratio": 0.753
     }
   ]
 }
