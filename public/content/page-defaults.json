@@ -20,8 +20,8 @@
     "image": ""
   },
   "/events/": {
-    "title": "Community Events — Sane Living Center",
-    "description": "Upcoming community events and past events at the Sane Living Center in downtown Ojai: film screenings, workshops, performances and gatherings open to everyone.",
+    "title": "Community Events in Ojai — Sane Living Center",
+    "description": "Community events in downtown Ojai at the Sane Living Center: film screenings, concerts, workshops, sound healing, talks and gatherings open to everyone.",
     "image": "https://saneliving.com/images/share-auditorium-rows.jpg"
   },
   "/evo3/": {
@@ -36,7 +36,7 @@
   },
   "/": {
     "title": "Sane Living Center — Event Venue in the Heart of Ojai",
-    "description": "A sacred event venue in the heart of Ojai, California: an auditorium, conference room and flex space for meetings, workshops, weddings, celebrations of life and parties, open 8am to 2am.",
+    "description": "A sacred event venue in downtown Ojai, Ventura County: an auditorium, conference room and flex space for meetings, retreats, weddings, celebrations of life and private parties, open until 2am.",
     "image": "https://saneliving.com/images/share-auditorium-rows.jpg"
   },
   "/inspiration/": {
@@ -85,13 +85,13 @@
     "image": "https://saneliving.com/images/share-auditorium-rows.jpg"
   },
   "/rent/weddings/": {
-    "title": "Wedding Venue in Ojai — Sane Living Center",
-    "description": "An intimate wedding venue in downtown Ojai: ceremonies beneath the stained glass, dinner and dancing in the Auditorium until 2am, and a private bridal room down the hall. Every wedding receives a custom quote.",
+    "title": "Intimate Wedding Venue in Ojai, CA — Sane Living Center",
+    "description": "An intimate indoor wedding venue in downtown Ojai, Ventura County: ceremonies beneath the stained glass, rehearsal dinners, elopements and dancing until 2am in the sound-insulated Auditorium, with a private bridal room.",
     "image": "https://saneliving.com/images/share-auditorium-rows.jpg"
   },
   "/rent/": {
     "title": "Event Space & Meeting Room Rental in Ojai — Sane Living Center",
-    "description": "Rent an event space in downtown Ojai: the Auditorium, Conference Room and the Annex, for meetings, workshops, weddings, celebrations of life, parties and retreats.",
+    "description": "Rent an indoor event space in downtown Ojai, Ventura County: the Auditorium, Conference Room and the Annex for corporate offsites, workshops, wellness retreats, weddings, celebrations of life and private parties.",
     "image": "https://saneliving.com/images/share-auditorium-rows.jpg"
   },
   "/sculpture/": {
