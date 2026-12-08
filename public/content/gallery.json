@@ -342,6 +342,15 @@
       "ratio": 1.389
     },
     {
+      "image": "/images/annex-meeting-classroom.jpg",
+      "caption": "The Annex",
+      "alt": "The Annex set up for a class: black-draped tables with laptops in a U-shape facing a screen, folding chairs, track lighting, part carpet and part wood floor, and a coffee station",
+      "section": "venue",
+      "group": "meetings",
+      "space": "annex",
+      "ratio": 1.355
+    },
+    {
       "image": "/images/venue-annex.jpg",
       "caption": "The Annex",
       "alt": "The Annex: a bright, open flex room with gray carpet and a section of hardwood floor, a wooden table with wishbone chairs, track lighting and white walls",
