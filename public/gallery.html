@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Photos — Sane Living Center</title>
-  <meta name="description" content="Photos of the Sane Living Center in downtown Ojai, California — the auditorium, weddings, conference room, and outdoor space.">
+  <meta name="description" content="Photos of the Sane Living Center in downtown Ojai, California — the auditorium, weddings, conference room and the Annex.">
   <link rel="stylesheet" href="/style.css">
   <style>
     /* ---- Gallery as a guided story: intro → ways to use the Auditorium → other spaces → invitation ---- */
@@ -110,12 +110,12 @@
     .chapter-chips li:nth-child(-n+3) { border-color: var(--clr-accent); background: var(--clr-accent); color: #fff; font-weight: 700; }
 </style>
   <meta property="og:title" content="Photos — Sane Living Center">
-  <meta property="og:description" content="Photos of the Sane Living Center in downtown Ojai, California — the auditorium, weddings, conference room, and outdoor space.">
+  <meta property="og:description" content="Photos of the Sane Living Center in downtown Ojai, California — the auditorium, weddings, conference room and the Annex.">
   <meta property="og:image" content="https://www.saneliving.com/images/share-auditorium-rows.jpg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.saneliving.com/gallery/">
 <meta name="twitter:title" content="Photos — Sane Living Center">
-<meta name="twitter:description" content="Photos of the Sane Living Center in downtown Ojai, California — the auditorium, weddings, conference room, and outdoor space.">
+<meta name="twitter:description" content="Photos of the Sane Living Center in downtown Ojai, California — the auditorium, weddings, conference room and the Annex.">
 <meta name="twitter:image" content="https://www.saneliving.com/images/share-auditorium-rows.jpg">
 <link rel="canonical" href="https://www.saneliving.com/gallery/">
 <link rel="icon" href="/favicon.svg">
@@ -170,7 +170,7 @@
   <script>
   (function() {
     // Photos are managed in the team dashboard (/dash/ → Photo Gallery) and saved to /content/gallery.json.
-    // Each photo has a "section" (venue / weddings / outdoor). Venue photos can also have a "group",
+    // Each photo has a "section" (venue / weddings). Venue photos can also have a "group",
     // which decides which Auditorium story below they appear in. Photos without a group still appear,
     // under "Around the venue", so nothing uploaded is ever hidden.
     var CHAPTERS = [
@@ -197,10 +197,7 @@
         cta: 'Book a meeting space', href: '/rent/pricing/' },
       { id: 'weddings', section: 'weddings', eyebrow: 'Weddings', title: 'Weddings',
         text: 'Ceremonies, receptions and celebrations in the heart of Ojai.',
-        cta: 'Explore weddings', href: '/rent/weddings/' },
-      { id: 'outdoor', section: 'outdoor', eyebrow: 'Outdoors', title: 'The Entrance Patio', noJump: true,
-        text: 'The stone patio by the entrance, home to the EVO 3 Sculpture.',
-        cta: 'Ask about outdoor space', href: '/contact/' }
+        cta: 'Explore weddings', href: '/rent/weddings/' }
     ];
     var KNOWN_GROUPS = CHAPTERS.map(function(c) { return c.group; }).filter(Boolean);
 
