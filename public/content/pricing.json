@@ -1,37 +1,37 @@
 {
-  "noteDate": "As of January 1, 2026",
-  "noteText": "Our 2026 rates, with new 2027 rates starting January 1, 2027.",
+  "noteDate": "As of January 1, 2027",
+  "noteText": "Our 2027 rates.",
   "hoursHeader": "Event Space Hours: 8am – 2am\nHours of Operation: 9am – 5pm",
   "rows": [
     {
       "label": "Day",
       "sublabel": "8am – 5pm",
-      "sunThu": "$400",
-      "friSat": "$500",
-      "sunThu2027": "$500",
-      "friSat2027": "$625"
+      "sunThu": "$500",
+      "friSat": "$625",
+      "sunThu2027": "",
+      "friSat2027": ""
     },
     {
       "label": "Night",
-      "sublabel": "5pm – 12am",
-      "sunThu": "$400",
-      "friSat": "$600",
-      "sunThu2027": "$500",
-      "friSat2027": "$750"
+      "sublabel": "5pm – 12am*",
+      "sunThu": "$500",
+      "friSat": "$750",
+      "sunThu2027": "",
+      "friSat2027": ""
     },
     {
       "label": "Day & Night",
-      "sublabel": "8am – 12am",
-      "sunThu": "$500",
-      "friSat": "$875",
-      "sunThu2027": "$625",
-      "friSat2027": "$975"
+      "sublabel": "8am – 12am*",
+      "sunThu": "$625",
+      "friSat": "$975",
+      "sunThu2027": "",
+      "friSat2027": ""
     }
   ],
   "weddingsNote": "Weddings are quoted separately from our standard rental rates. Visit the Weddings page for highlights and photos, and let’s co-create the wedding of your dreams.",
   "availabilityNote": "Purple dates are not available",
   "ctaHeading": "Ready to Book?",
   "ctaText": "Get in touch to reserve the Sane Living Center for your event.",
-  "currentYear": "2026",
-  "nextYear": "2027"
+  "currentYear": "2027",
+  "nextYear": "2028"
 }

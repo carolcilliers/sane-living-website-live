@@ -236,10 +236,9 @@
         <h2>Auditorium Rates</h2>
         <p data-sentences>Rates below are for the Auditorium. For the Annex or the Conference Room, please <a href="/contact/">contact us</a> or call <a data-site-href="phoneLink" href="tel:+18056466000">(805) 646-6000</a> for rates.</p>
       </div>
-      <p class="pricing-note" data-animate><span id="pricing-note-text">Our 2026 rates, with new 2027 rates starting January 1, 2027.</span></p>
-      <p class="holiday-note" data-animate data-sentences>Holiday rates apply. Ask us about pricing for holiday dates.</p>
+      <p class="pricing-note" data-animate><span id="pricing-note-text">Our 2027 rates.</span></p>
 
-      <p class="rate-key" data-animate><span class="k-now"><span id="rate-key-now">2026</span> rates</span><span class="k-next"><span id="rate-key-next">2027</span> rates, from January 1</span></p>
+      <p class="rate-key" data-animate hidden><span class="k-now"><span id="rate-key-now">2027</span> rates</span><span class="k-next"><span id="rate-key-next">2028</span> rates</span></p>
       <div class="rate-table-wrap" data-animate>
         <table class="rate-table">
           <thead>
@@ -252,18 +251,18 @@
           <tbody id="pricing-rows">
             <tr>
               <td>Day<span>8am – 5pm</span></td>
-              <td><span class="r-now"><small class="r-yr">2026</small>$400</span><span class="r-next"><small class="r-yr">2027</small>$500</span></td>
-              <td><span class="r-now"><small class="r-yr">2026</small>$500</span><span class="r-next"><small class="r-yr">2027</small>$625</span></td>
+              <td><span class="r-now">$500</span></td>
+              <td><span class="r-now">$625</span></td>
             </tr>
             <tr>
-              <td>Night<span>5pm – 12am</span></td>
-              <td><span class="r-now"><small class="r-yr">2026</small>$400</span><span class="r-next"><small class="r-yr">2027</small>$500</span></td>
-              <td><span class="r-now"><small class="r-yr">2026</small>$600</span><span class="r-next"><small class="r-yr">2027</small>$750</span></td>
+              <td>Night<span>5pm – 12am*</span></td>
+              <td><span class="r-now">$500</span></td>
+              <td><span class="r-now">$750</span></td>
             </tr>
             <tr>
-              <td>Day &amp; Night<span>8am – 12am</span></td>
-              <td><span class="r-now"><small class="r-yr">2026</small>$500</span><span class="r-next"><small class="r-yr">2027</small>$625</span></td>
-              <td><span class="r-now"><small class="r-yr">2026</small>$875</span><span class="r-next"><small class="r-yr">2027</small>$975</span></td>
+              <td>Day &amp; Night<span>8am – 12am*</span></td>
+              <td><span class="r-now">$625</span></td>
+              <td><span class="r-now">$975</span></td>
             </tr>
           </tbody>
           <tfoot>
@@ -274,7 +273,7 @@
           </tfoot>
         </table>
       </div>
-      <p class="late-note" data-animate>Extended hours until 2am available on request.</p>
+      <p class="late-note" data-animate>*Extended hours until 2am are available for an additional fee. Please request when booking.</p>
       <div class="rates-book" data-animate><a href="/rent/#availability" class="btn btn-primary">Ready to Book</a></div>
 
       <!-- Availability Calendar -->
@@ -338,7 +337,7 @@
         var hasNext = Array.isArray(d.rows) && d.rows.some(function(r) { return r.sunThu2027 || r.friSat2027; });
         document.querySelector('.rate-key').hidden = !hasNext;
         if (typeof d.hoursHeader === 'string') document.getElementById('pricing-hours').innerHTML = esc(d.hoursHeader).replace(/\n/g, '<br>');
-        var thisYear = d.currentYear || '2026', nextYear = d.nextYear || '2027';
+        var thisYear = d.currentYear || '2027', nextYear = d.nextYear || '2028';
         if (Array.isArray(d.rows)) {
           document.getElementById('pricing-rows').innerHTML = d.rows.map(function(row) {
             return '<tr><td>' + esc(row.label) + (row.sublabel ? '<span>' + esc(row.sublabel) + '</span>' : '') + '</td>' +
