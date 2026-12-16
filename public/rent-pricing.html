@@ -201,6 +201,7 @@
     /* Header band matches the purple Rates & Availability button in the menu */
     .page-hero.rates-hero { background-color: var(--clr-accent, #8a56a0) !important; background-image: var(--grain) !important; }
     .rate-key[hidden] { display: none !important; }
+    .pricing-note:has(#pricing-note-text:empty) { display: none !important; }
     .rate-table thead th { background: var(--clr-accent, #8a56a0) !important; }
 </style>
 
@@ -240,7 +241,7 @@
         <h2>Auditorium Rates</h2>
         <p data-sentences>Rates below are for the Auditorium. For the Annex or the Conference Room, please <a href="/contact/">contact us</a> or call <a data-site-href="phoneLink" href="tel:+18056466000">(805) 646-6000</a> for rates.</p>
       </div>
-      <p class="pricing-note" data-animate><span id="pricing-note-text">Our 2027 rates.</span></p>
+      <p class="pricing-note" data-animate><span id="pricing-note-text"></span></p>
 
       <p class="rate-key" data-animate hidden><span class="k-now"><span id="rate-key-now">2027</span> rates</span><span class="k-next"><span id="rate-key-next"></span></span></p>
       <div class="rate-table-wrap" data-animate>
