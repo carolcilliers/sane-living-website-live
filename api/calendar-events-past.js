@@ -134,6 +134,7 @@ function extractImage(attachments) {
   var att = attachments[0];
   return {
     url: att.url || '',
+    filename: att.filename || '',
     thumbnail: (att.thumbnails && att.thumbnails.large && att.thumbnails.large.url) || att.url || '',
   };
 }

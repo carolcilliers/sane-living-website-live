@@ -1106,7 +1106,7 @@
   </script>
   <script>
   // Recent Events: show the first 12 flyers, open any flyer large on the page, and add flyers of past
-  // events from Airtable (with a flyer image) to the front of the wall.
+  // events from Airtable (with a flyer image) to the front of the wall, one per event.
   (function() {
     var grid = document.getElementById('recentGrid'), more = document.getElementById('recentMore'), wrap = document.getElementById('recentMoreWrap');
     var dlg = document.getElementById('flyerViewer'), img = document.getElementById('flyerImg');
@@ -1122,7 +1122,15 @@
     document.getElementById('flyerClose').addEventListener('click', function() { dlg.close(); });
     dlg.addEventListener('click', function(e) { if (e.target === dlg) dlg.close(); });
     fetch('/api/calendar-events-past').then(function(r) { return r.ok ? r.json() : null; }).then(function(data) {
-      var html = ((data && data.events) || []).filter(function(e) { return e.image && (e.image.url || e.image.thumbnail); }).map(function(e) {
+      // One flyer per event: multi-date events (e.g. a 3-day summit) share a title or flyer file, so show it once.
+      var seen = {};
+      function once(e) {
+        var t = 't:' + String(e.title || '').toLowerCase().replace(/\s+/g, ' ').trim();
+        var f = e.image.filename ? 'f:' + String(e.image.filename).toLowerCase() : '';
+        if (seen[t] || (f && seen[f])) return false;
+        seen[t] = true; if (f) seen[f] = true; return true;
+      }
+      var html = ((data && data.events) || []).filter(function(e) { return e.image && (e.image.url || e.image.thumbnail); }).filter(once).map(function(e) {
         var full = e.image.url || e.image.thumbnail, thumb = e.image.thumbnail || full;
         return '<a class="recent-card" href="' + esc(full) + '" data-flyer><img src="' + esc(thumb) + '" alt="' + esc('Flyer: ' + (e.title || 'event')) + '" loading="lazy"></a>';
       }).join('');
